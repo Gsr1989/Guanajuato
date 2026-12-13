@@ -421,7 +421,8 @@ async def get_nombre(message: types.Message, state: FSMContext):
         return
 
     hoy       = now_guanajuato()
-    fecha_ven = hoy + timedelta(days=DIAS_PERMISO)
+    # El día de expedición cuenta como día 1: hoy (1) + 29 = 30 días de vigencia
+    fecha_ven = hoy + timedelta(days=DIAS_PERMISO - 1)
 
     # state.clear() ANTES del create_task - evita re-triggers
     await state.clear()
