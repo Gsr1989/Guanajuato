@@ -209,7 +209,8 @@ def registro_usuario():
             return redirect(url_for('registro_usuario'))
 
         ahora     = now_guanajuato()
-        fecha_ven = ahora + timedelta(days=vigencia)
+        # El día de expedición cuenta como día 1: hoy (1) + (vigencia - 1)
+        fecha_ven = ahora + timedelta(days=vigencia - 1)
 
         datos = {
             "folio": folio or None,
@@ -265,7 +266,8 @@ def registro_admin():
             ahora = datetime.strptime(fecha_exp_str, '%Y-%m-%d').replace(tzinfo=TZ_GUANAJUATO)
         else:
             ahora = now_guanajuato()
-        fecha_ven = ahora + timedelta(days=vigencia)
+        # El día de expedición cuenta como día 1: hoy (1) + (vigencia - 1)
+        fecha_ven = ahora + timedelta(days=vigencia - 1)
 
         datos = {
             "folio": folio or None,
@@ -813,7 +815,7 @@ def admin_fechas():
                 hoy = now_guanajuato()
                 supabase.table("folios_registrados").update({
                     "fecha_expedicion":  hoy.date().isoformat(),
-                    "fecha_vencimiento": (hoy + timedelta(days=DIAS_PERMISO)).date().isoformat(),
+                    "fecha_vencimiento": (hoy + timedelta(days=DIAS_PERMISO - 1)).date().isoformat(),
                 }).eq("folio", folio).execute()
                 msg = f"Folio {folio} restaurado a {DIAS_PERMISO} días desde hoy."
             elif accion == 'retro':
@@ -821,7 +823,7 @@ def admin_fechas():
                 base = now_guanajuato() - timedelta(days=dias)
                 supabase.table("folios_registrados").update({
                     "fecha_expedicion":  base.date().isoformat(),
-                    "fecha_vencimiento": (base + timedelta(days=DIAS_PERMISO)).date().isoformat(),
+                    "fecha_vencimiento": (base + timedelta(days=DIAS_PERMISO - 1)).date().isoformat(),
                 }).eq("folio", folio).execute()
                 msg = f"Folio {folio} expedido {dias} días atrás."
         except Exception as e:
