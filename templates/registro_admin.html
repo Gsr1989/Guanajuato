@@ -32,12 +32,21 @@
     }
     input {
       width: 100%;
+      box-sizing: border-box;
       padding: 12px;
       margin: 12px 0;
       border-radius: 6px;
       border: 1px solid #ccc;
       font-size: 16px;
       text-transform: uppercase;
+    }
+    label {
+      display: block;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    label + input {
+      margin-top: 6px;
     }
     .btn {
       background-color: #2a72a5;
@@ -99,14 +108,18 @@
   <input type="hidden" name="entidad" value="guanajuato">
   <input type="hidden" name="telefono" value="0">
   <input type="hidden" name="vigencia" value="30">
-  <input type="hidden" name="nombre" value="SIN NOMBRE">
 
-  <input type="text" name="folio" id="folio" placeholder="Folio" required>
+  <input type="text" name="folio" id="folio" placeholder="Folio (vacío = automático)">
   <input type="text" name="marca" id="marca" placeholder="Marca" required>
   <input type="text" name="linea" id="linea" placeholder="Línea" required>
   <input type="number" name="anio" id="anio" placeholder="Año" required>
   <input type="text" name="serie" id="serie" placeholder="Número de Serie" required>
   <input type="text" name="motor" id="motor" placeholder="Número de Motor" required>
+  <input type="text" name="color" id="color" placeholder="Color" required>
+  <input type="text" name="nombre" id="nombre" placeholder="Nombre" required>
+
+  <label for="fecha_expedicion">Fecha de expedición</label>
+  <input type="date" name="fecha_expedicion" id="fecha_expedicion" required>
 
   <button type="submit" class="btn">Registrar Folio</button>
 
@@ -128,14 +141,21 @@
 </footer>
 
 <script>
-  const campos = ["folio", "marca", "linea", "anio", "serie", "motor"];
+  const campos = ["folio", "marca", "linea", "anio", "serie", "motor", "color", "nombre"];
   const inputs = {};
   campos.forEach(id => {
     inputs[id] = document.getElementById(id);
     inputs[id].addEventListener("input", () => {
-      inputs[id].value = inputs[id].value.toUpperCase();
+      // "number" no necesita mayúsculas
+      if (inputs[id].type === "text") {
+        inputs[id].value = inputs[id].value.toUpperCase();
+      }
     });
   });
+
+  // Fecha de hoy (hora del centro de México); se puede cambiar en el calendario
+  document.getElementById("fecha_expedicion").value =
+    new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
 
   // Detectar VIN y rellenar con saltos
   inputs.serie.addEventListener("input", () => {
