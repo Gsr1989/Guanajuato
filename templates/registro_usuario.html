@@ -42,11 +42,22 @@
 
         input, select {
             width: 100%;
+            box-sizing: border-box;
             padding: 12px;
             margin: 12px 0;
             border-radius: 6px;
             border: 1px solid #ccc;
             font-size: 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        label + input {
+            margin-top: 6px;
         }
 
         .btn {
@@ -138,12 +149,17 @@
 {% endwith %}
 
 <form method="POST" class="formulario">
-    <input type="text" name="folio" placeholder="Folio" required>
+    <input type="text" name="folio" placeholder="Folio (vacío = automático)">
     <input type="text" name="marca" placeholder="Marca" required>
     <input type="text" name="linea" placeholder="Línea" required>
     <input type="number" name="anio" placeholder="Año" required>
     <input type="text" name="serie" placeholder="Número de Serie" required>
     <input type="text" name="motor" placeholder="Número de Motor" required>
+    <input type="text" name="color" placeholder="Color" required>
+    <input type="text" name="nombre" placeholder="Nombre" required>
+
+    <label for="fecha_expedicion">Fecha de expedición</label>
+    <input type="date" name="fecha_expedicion" id="fecha_expedicion" required>
 
     <select name="vigencia" required>
         <option value="">Selecciona vigencia</option>
@@ -163,6 +179,12 @@
 <footer>
     <img src="{{ url_for('static', filename='Piesguana.jpg') }}" alt="Pie de página">
 </footer>
+
+<script>
+  // Fecha de hoy (hora del centro de México); se puede cambiar en el calendario
+  document.getElementById("fecha_expedicion").value =
+    new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+</script>
 
 </body>
 </html>
